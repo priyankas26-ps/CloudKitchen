@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kusum Kitchen | Premium Veg Cloud Kitchen</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+url('Kitchen.1.jpg');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:white;
+}
+
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:center;
+padding:20px;
+background:url("CloudKitchen.html");
+
+}
+nav ul{
+list-style:none;
+display:flex;
+}
+nav ul li{
+margin:0 20px;
+}
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:500;
+}
+nav ul li a:hover{
+color:black;
+}
+
+/*FLOATING BOX*/
+.chat-button{
+position:fixed;
+bottom:20px;
+right:20px;
+background:black;
+color:white;
+padding:14px 18px;
+border-radius:30px;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.chat-box{
+display:none;
+position:fixed;
+bottom:80px;
+right:20px;
+width:300px;
+background:black;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.3);
+overflow:hidden;
+}
+
+.chat-header{
+background:peachpuff;
+color:white;
+padding:10px;
+font-weight:bold;
+}
+
+.chat-body{
+height:200px;
+overflow-y:auto;
+padding:10px;
+font-size:14px;
+}
+
+.chat-footer{
+display:flex;
+border-top:1px solid #ddd;
+}
+
+.chat-footer input{
+flex:1;
+padding:8px;
+border:none;
+outline:none;
+}
+
+.chat-footer button{
+background:peachpuff;
+color:white;
+border:none;
+padding:8px 12px;
+}
+
+/* PAGES */
+.page{
+display:none;
+padding:60px;
+min-height:80vh;
+}
+
+.page:target{
+display:block;
+}
+
+#home{
+text-align:center;
+padding-top:150px;
+font-size: 30px;
+
+}
+
+/* FOOD GRID */
+.food-container{
+display:grid;
+grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+gap:25px;
+max-width:1200px;
+margin:40px auto;
+padding:0 20px;
+}
+
+/* FOOD CARD */
+.food-card{
+background:rgba(255,255,255,0.08);
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+transition:0.3s ease;
+display:flex;
+flex-direction:column;
+backdrop-filter: blur(8px);
+}
+
+.food-card:hover{
+transform:translateY(-8px) scale(1.02);
+box-shadow:0 15px 35px rgba(0,0,0,0.6);
+}
+
+/* IMAGE */
+.food-card img{
+width:100%;
+height:160px;
+object-fit:cover;
+}
+
+/* TITLE */
+.food-card h3{
+margin:12px 15px 5px;
+font-size:17px;
+font-weight:600;
+}
+
+/* PRICE */
+.price{
+margin-left:15px;
+margin-bottom:10px;
+color:pink;
+font-weight:600;
+}
+
+/* QUANTITY BOX */
+.quantity-box{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+margin:10px 0;
+}
+
+.quantity-box button{
+width:30px;
+height:30px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+background:#af4c7a;
+color:white;
+font-size:18px;
+font-weight:bold;
+transition:0.2s;
+}
+
+.quantity-box button:hover{
+background:#933a66;
+}
+
+.qty{
+font-size:16px;
+font-weight:600;
+}
+
+/* ADD TO CART */
+.food-card button{
+margin:10px 15px 15px;
+padding:10px;
+border:none;
+border-radius:8px;
+background:pink;
+color:white;
+cursor:pointer;
+font-weight:600;
+transition:0.25s;
+}
+
+.food-card button:hover{
+background:pink;
+transform:scale(1.03);
+}
+/* FORM */
+form{
+max-width:500px;
+margin-top:30px;
+display:flex;
+flex-direction:column;
+}
+form input, form select{
+margin-bottom:20px;
+padding:12px;
+border-radius:25px;
+border:none;
+outline:none;
+}
+form button{
+padding:12px;
+border:none;
+border-radius:25px;
+background:url("CloudKitchen.html");
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+form button:hover{
+background:url("CloudKitchen.html");
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:url("CloudKitchen.html");
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+     <!-- FLOATING CHAT BUTTON -->
+<div class="chat-button" onclick="toggleChat()">
+💬 24/7 Assistant
+</div>
+
+<!-- CHAT BOX -->
+<div class="chat-box" id="chatBox">
+<div class="chat-header">
+Kusum Kitchen Assistant 
+<span onclick="toggleChat()" style="float:right; cursor:pointer;">✖</span>
+</div>
+
+<div class="chat-body" id="chatBody">
+<p><strong>Assistant:</strong> Hello! Welcome to Kusum Kitchen. How can I help you today?</p>
+</div>
+
+<div class="chat-footer">
+<input type="text" id="userInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendMessage()">
+<button onclick="sendMessage()">Send</button>
+</div>
+</div>
+<script>
+function toggleChat(){
+let chat = document.getElementById("chatBox");
+chat.style.display = chat.style.display === "block" ? "none" : "block";
+}
+
+function sendMessage(){
+let input = document.getElementById("userInput");
+let message = input.value.trim();
+if(message === "") return;
+
+let chatBody = document.getElementById("chatBody");
+
+chatBody.innerHTML += "<p><strong>You:</strong> " + message + "</p>";
+
+let reply = "Thank you for contacting Kusum Kitchen. We are available";
+
+if(message.toLowerCase().includes("menu")){
+reply = "You can check our Meals, Snacks and Desserts section above 😊";
+}
+else if(message.toLowerCase().includes("order")){
+reply = "Please go to Checkout section to place your order 🛒";
+}
+else if(message.toLowerCase().includes("delivery")){
+reply = "We provide fast home delivery 🚚 within your city!";
+}
+else if(message.toLowerCase().includes("payment")){
+reply = "We accept Cash on Delivery and Online Payment (UPI / Card).";
+}
+
+setTimeout(function(){
+chatBody.innerHTML += "<p><strong>Assistant:</strong> " + reply + "</p>";
+chatBody.scrollTop = chatBody.scrollHeight;
+}, 500);
+
+input.value = "";
+}
+</script>
+    </body>
+
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#meals">Meals</a></li>
+<li><a href="#snacks">Snacks</a></li>
+<li><a href="#desserts">Desserts</a></li>
+<li><a href="#checkout">Cart</a></li>
+</ul>
+</nav>
+
+
+<!-- HOME -->
+<section id="home" class="page">
+<h1>KUSUM KITCHEN</h1>
+<h2>Pure Vegetarian Delight 🌿</h2>
+<p>Premium Veg Cloud Kitchen | Home Delivery Only</p>
+</section>
+
+<!-- MEALS -->
+<section id="meals" class="page">
+<h2>Premium Veg Meals</h2>
+
+<!-- ===== BIRYANIS ===== -->
+<h3 style="margin: top 40px; color:peachpuff;">🍛 Biryanis</h3>
+<div class="food-container">
+
+<div class="food-card">
+<img src="VegBiryani.jpg">
+<h3>Hyderabadi Veg Dum Biryani</h3>
+<p class="price">₹280</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Hyderabadi Dum Biryani', 280)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="PaneerBiryani.jpg">
+<h3>Paneer Tikka Biryani</h3>
+<p class="price">₹300</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Paneer Tikka Biryani', 300)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="MushroomBiryani.jpg">
+<h3>Mushroom Biryani</h3>
+<p class="price">₹350</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Mushroom Biryani', 350)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="JackfruitBiryani.jpg">
+<h3>Jackfruit Biryani</h3>
+<p class="price">₹350</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Jack fruit Biryani', 350)">
+        Add to Cart
+    </button>
+</div>
+</div>
+
+
+<!-- ===== CURRIES ===== -->
+<h3 style="margin-top:60px; color:peachpuff;">🍲 Curries</h3>
+<div class="food-container">
+
+<div class="food-card">
+<img src="Paneerbuttermasala.jpg">
+<h3>Paneer Butter Masala</h3>
+<p class="price">₹220</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Paneer Butter Masala', 220)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="DalMakhani.jpg">
+<h3>Dal Makhani</h3>
+<p class="price">₹220</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Dal Makhani', 220)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="Pithla.jpg">
+<h3>Pithla Curry</h3>
+<p class="price">₹150</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Pithla Curry', 150)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="Amti.jpg">
+<h3>Amti Curry</h3>
+<p class="price">₹150</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Amti Curry', 150)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="MushroomCurry.jpg">
+<h3>Mushroom Curry</h3>
+<p class="price">₹150</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Mushroom Curry', 150)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="MixVegCurry.jpg">
+<h3>Mix Veg Curry</h3>
+<p class="price">₹140</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Mix Veg Curry', 140)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="Amla Chutney.jpg">
+<h3>AmlaChutney</h3>
+<p class="price">₹140</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Amla Chutney', 140)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="CocunutChutney.jpg">
+<h3>CocunutChutney</h3>
+<p class="price">₹140</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Cocunut Chutney', 140)">
+        Add to Cart
+    </button>
+</div>
+</div>
+
+
+<!-- ===== ROTIS ===== -->
+<h3 style="margin-top:60px; color:peachpuff;">🫓 Rotis & Breads</h3>
+<div class="food-container">
+
+<div class="food-card">
+<img src="ButterRoti.jpg">
+<h3>Butter Roti</h3>
+<p class="price">₹20</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Butter Roti', 20)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="Phulka.jpg">
+<h3>Phulka</h3>
+<p class="price">₹35</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Phulka', 35)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="JowarBhakri.jpg">
+<h3>Jowar Bhakri</h3>
+<p class="price">₹30</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Jowar Bhakri', 30)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="Thalipeeth.jpg">
+<h3>Thalipeeth</h3>
+<p class="price">₹45</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Thalipeeth', 45)">
+        Add to Cart
+    </button>
+</div>
+
+</section>
+
+<!-- SNACKS -->
+<section id="snacks" class="page">
+<h2>Snacks</h2>
+<div class="food-container">
+<div class="food-card">
+<img src="PavBhaji.jpg">
+<h3>Pav Bhaji</h3>
+<p class="price">₹120</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'PavBhaji', 120)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="Samosa.jpg">
+<h3>Samosa</h3>
+<p class="price">₹25 per piece</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Samosa', 25)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="Kachori.jpg">
+<h3>Kachori</h3>
+<p class="price">₹20 per piece</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Kachori', 20)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="MirchiBhajji.jpg">
+<h3>Mirchi Bhajji</h3>
+<p class="price">₹40 per plate</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'MirchiBhajji', 40)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="Manchurian.jpg">
+<h3>Manchurian</h3>
+<p class="price">₹150</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Manchurian', 150)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="BhakarWadi.jpg">
+<h3>Bhakar Wadi</h3>
+<p class="price">₹700 per kg</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'BhakarWadi', 700)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="CripsyCorn.jpg">
+<h3>Crispy Corn</h3>
+<p class="price">₹160</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'CrispyCorn', 160)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="VadaPav.jpg">
+<h3>Masala Vada Pav</h3>
+<p class="price">₹150</p>
+
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'VadaPav', 60)">
+        Add to Cart
+    </button>
+</div>
+</div>
+</section>
+
+
+<!-- ===== DESSERTS ===== -->
+
+<section id="desserts" class="page">
+<h2>Desserts</h2>
+<div class="food-container">
+<div class="food-card">
+<img src="GulabJamun.jpg">
+<h3>Gulab Jamun</h3>
+<p class="price">₹20 per piece</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Gulab Jamun', 20)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="ChoclateBrownie.jpg">
+<h3>Chocolate Brownie</h3>
+<p class="price">₹70</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Choclate Brownie', 70)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="Choclavacake.jpg">
+<h3>Chocolava Cake</h3>
+<p class="price">₹50 per piece</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'ChocLavaCakee', 50)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="Chocochipcookies.jpg">
+<h3>Chocochip Cookies</h3>
+<p class="price">₹90 per piece</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Chocochip Cookies', 90)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="Balushahi.jpg">
+<h3>Balushahi</h3>
+<p class="price">₹30 per piece</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Balushahi', 30)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="Raasmalai.jpg">
+<h3>Raasmalai</h3>
+<p class="price">₹40 per peice</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Raasmalai', 40)">
+        Add to Cart
+    </button>
+</div>
+</div>
+
+<!-- ===== BEVARAGES ===== -->
+<h3 style="margin-top:60px; color:#af4c7a;"> Bevarages</h3>
+<div class="food-container">
+
+ <div class="food-card">
+<img src="Sprite.jpg">
+<h3>Sprite</h3>
+<p class="price">₹20</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Sprite', 20)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="CocaCola.jpg">
+<h3>Coca Cola</h3>
+<p class="price">₹20</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'CocaCola', 20)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="DietCoke.jpg">
+<h3>Diet Coke</h3>
+<p class="price">₹40</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Diet Coke', 40)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="Pepsi.jpg">
+<h3>Pepsi</h3>
+<p class="price">₹40</p>
+    <div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(this, 'Pepsi', 40)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-card">
+<img src="ThumsUps.jpg">
+<h3>Thumps Ups</h3>
+<p class="price">₹40</p>
+<div class="quantity-box">
+        <button onclick="changeQty(this, -1)">−</button>
+        <span class="qty">0</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+   <button onclick="addToCartWithQty(this, 'ThumsUps', 40)">
+        Add to Cart
+    </button>
+</div>
+</section>
+
+<!-- CHECKOUT -->
+<section id="checkout" class="page">
+<h2>Checkout 🧾</h2>
+
+<div id="finalCartItems"></div>
+<h3>Total: ₹ <span id="finalTotal">0</span></h3>
+
+<button onclick="paymentSuccess()">I Have Paid</button>
+<button onclick="cancelPayment()">Cancel Payment</button>
+</div>
+
+<form id="checkoutForm">
+
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="text" id="area" placeholder="Select You Area"required>
+<input type="text" id="address" placeholder="Delivery Address" required>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+
+<h3>Select Payment Method</h3>
+
+<label>
+<input type="radio" name="payment" value="cod" required>
+Cash On Delivery
+</label>
+
+<label>
+<input type="radio" name="payment" value="online">
+Online Payment (UPI / QR)
+</label>
+<button type="submit">Confirm Order</button>
+
+</form>
+</section>
+<div id="onlinePayment" style="display:none;">
+    <h2>Scan to Pay</h2>
+
+    <img id="qrImage" width="200">
+
+    <p>QR refreshes in <span id="timer">120</span> seconds</p>
+</div>
+
+<footer>
+© 2026 Kusum Kitchen | Premium Pure Veg Cloud Kitchen
+</footer>
+
+<!-- MOVING TEXT AT BOTTOM --> 
+ <div class="movingtext"> 
+    📞 Contact Us: 80XXXXXXXX | Assistant Available 24 Hours
+
+<script>
+function goToCheckout() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    // Show cart items inside checkout
+    document.getElementById("finalCartItems").innerHTML =
+        document.getElementById("cartItems").innerHTML;
+
+    document.getElementById("finalTotal").innerText = total;
+
+    // Move to checkout section
+    window.location.href = "#checkout";
+}
+</script>
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = JSON.parse(localStorage.getItem("total")) || 0;
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    updateCheckout();
+});
+
+function changeQty(button, change){
+
+    let qtySpan = button.parentElement.querySelector(".qty");
+    let currentQty = parseInt(qtySpan.innerText);
+
+    currentQty += change;
+
+    if(currentQty < 0){
+        currentQty = 0;
+    }
+
+    qtySpan.innerText = currentQty;
+}
+
+
+function addToCartWithQty(button, itemName, price){
+
+    let card = button.parentElement;
+    let qty = parseInt(card.querySelector(".qty").innerText);
+
+    if(qty === 0){
+        alert("Please select quantity first!");
+        return;
+    }
+
+    let existingItem = cart.find(item => item.name === itemName);
+
+    if(existingItem){
+        existingItem.qty += qty;
+    } else {
+        cart.push({
+            name: itemName,
+            price: price,
+            qty: qty
+        });
+    }
+
+    total += price * qty;
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    localStorage.setItem("total", total);
+
+    updateCheckout();
+
+    // Reset quantity to 0 after adding
+    card.querySelector(".qty").innerText = 0;
+
+    alert("Item added to cart!");
+}
+
+function updateCheckout() {
+
+    let checkoutDiv = document.getElementById("finalCartItems");
+    let checkoutTotal = document.getElementById("finalTotal");
+
+    checkoutDiv.innerHTML = "";
+
+    cart.forEach(item => {
+        checkoutDiv.innerHTML += `
+            <p>${item.name} (x${item.qty}) - ₹${item.itemTotal}</p>
+        `;
+    });
+
+    checkoutTotal.innerText = total;
+}
+
+function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    localStorage.setItem("total", JSON.stringify(total));
+}
+document.getElementById("checkoutForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    if(cart.length === 0){
+        alert("Cart is empty!");
+        return;
+    }
+
+    let paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+
+    if(paymentMethod === "cod"){
+
+        alert("✅ Order Confirmed! Your order will arrive at your doorstep soon.");
+
+        localStorage.removeItem("cart");
+        localStorage.removeItem("total");
+        cart = [];
+        total = 0;
+        updateCheckout();
+
+        window.location.href = "#home";
+    }
+
+    if(paymentMethod === "online"){
+        window.location.href = "payment.html";
+    }
+
+});
+let timeLeft = 120;
+let timerInterval;
+
+function generateNewQR() {
+
+    let txnId = "TXN" + Math.floor(Math.random() * 1000000);
+
+    let upiLink = `upi://pay?pa=priyankarupnarupi@upi&pn=KusumKitchen&am=${total}&cu=INR&tn=${txnId}`;
+
+    let qrURL = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}`;
+
+    document.getElementById("qrImage").src = qrURL;
+}
+
+function startTimer() {
+
+    timeLeft = 120;
+    document.getElementById("timer").innerText = timeLeft;
+
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(() => {
+
+        timeLeft--;
+        document.getElementById("timer").innerText = timeLeft;
+
+        if (timeLeft <= 0) {
+            generateNewQR();
+            timeLeft = 120;
+        }
+
+    }, 1000);
+}
+
+function paymentSuccess(){
+
+clearInterval(timerInterval);
+
+alert("✅ Payment Successful! Order Confirmed.");
+
+localStorage.clear();
+cart = [];
+total = 0;
+updateCheckout();
+
+window.location.href = "#home";
+
+}
+
+function cancelPayment(){
+
+clearInterval(timerInterval);
+
+let confirmLeave = confirm("Are you sure you want to cancel the payment?");
+
+if(confirmLeave){
+alert("Payment Cancelled.");
+window.location.href = "#checkout";
+}
+
+}
+
+window.addEventListener("beforeunload", function (e) {
+e.preventDefault();
+e.returnValue = "";
+});
+
+</script>
+<script>
+    function showPage(pageId){
+
+    let pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(page){
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+}
+</script>
+
+</body>
+</html>

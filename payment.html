@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Payment - Kusum Kitchen</title>
+<style>
+body{
+font-family:Arial;
+text-align:center;
+background:#111;
+color:white;
+padding-top:100px;
+}
+button{
+padding:10px 20px;
+margin:10px;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h2>Scan QR to Pay</h2>
+
+<img id="qrImage" width="250">
+
+<p>QR refreshes in <span id="timer">120</span> seconds</p>
+
+<button onclick="paymentSuccess()">I Have Paid</button>
+<button onclick="cancelPayment()">Cancel</button>
+
+<script>
+
+let timeLeft = 120;
+let timerInterval;
+
+function generateQR(){
+
+let txnId = "TXN" + Math.floor(Math.random() * 1000000);
+
+let upiLink = `upi://pay?pa=yourupi@upi&pn=KusumKitchen&am=100&cu=INR&tn=${txnId}`;
+
+document.getElementById("qrImage").src ="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" + encodeURIComponent(upiLink);
+}
+
+function startTimer(){
+
+timerInterval = setInterval(function(){
+
+timeLeft--;
+document.getElementById("timer").innerText = timeLeft;
+
+if(timeLeft <= 0){
+generateQR();
+timeLeft = 120;
+}
+
+},1000);
+}
+
+function paymentSuccess(){
+clearInterval(timerInterval);
+alert("✅ Payment Successful! Order Confirmed.");
+window.location.href="index.html"; // change if your main file name is different
+}
+
+function cancelPayment(){
+clearInterval(timerInterval);
+let confirmLeave = confirm("Are you sure you want to cancel?");
+if(confirmLeave){
+window.location.href="index.html";
+}
+}
+
+generateQR();
+startTimer();
+
+</script>
+
+</body>
+</html>
